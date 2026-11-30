@@ -7,11 +7,11 @@ public class Cliente
     public string Nome { get; set; }
         = string.Empty;
 
-    public string email { get; set; }
-    = string.Empty;
+    public string Email { get; set; }
+        = string.Empty;
 
     public string cpf { get; set; }
-    = string.Empty;
+        = string.Empty;
 
     public bool Ativo { get; set; }
         = true;

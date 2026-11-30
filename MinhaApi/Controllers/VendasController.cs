@@ -29,14 +29,14 @@ public class VendasController : ControllerBase
         return Ok(venda);
     }
 
-[HttpPost]
-public IActionResult Create([FromBody] VendasRequest request)
-{
-    var venda = _service.Create(request);
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] VendasRequest request)
+    {
+        var venda = await _service.Create(request);
 
-    return CreatedAtAction(
-        nameof(GetById),
-        new { id = venda.Id },
-        venda);
-}
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = venda.Id },
+            venda);
+    }
 }

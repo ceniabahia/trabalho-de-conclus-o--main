@@ -1,3 +1,4 @@
+
 using MinhaApi.Models;
 using MinhaApi.Repositories;
 using MinhaApi.Services;
@@ -7,21 +8,23 @@ public class VendasService : IVendasService
     private readonly IVendasRepository _repo;
     private readonly IClienteRepository _clienteRepo;
     private readonly IProdutoRepository _produtoRepo;
+    private readonly IEmailService _emailService;
 
     public VendasService(
         IVendasRepository repo,
         IClienteRepository clienteRepo,
-        IProdutoRepository produtoRepo)
+        IProdutoRepository produtoRepo,
+        IEmailService emailService)
     {
         _repo = repo;
         _clienteRepo = clienteRepo;
         _produtoRepo = produtoRepo;
+        _emailService = emailService;
     }
 
     public IEnumerable<VendasResponse> GetAll()
     {
         var vendas = _repo.GetAll();
-
         var lista = new List<VendasResponse>();
 
         foreach (var venda in vendas)
@@ -68,7 +71,7 @@ public class VendasService : IVendasService
         };
     }
 
-    public VendasResponse Create(VendasRequest request)
+    public async Task<VendasResponse> Create(VendasRequest request)
     {
         var cliente = _clienteRepo.GetById(request.ClienteId);
 
@@ -109,7 +112,7 @@ public class VendasService : IVendasService
 
         _repo.Add(venda);
 
-        return new VendasResponse
+        var resposta = new VendasResponse
         {
             Id = venda.Id,
             ClienteId = venda.ClienteId,
@@ -120,4 +123,44 @@ public class VendasService : IVendasService
             ValorTotal = venda.ValorTotal,
             DataVenda = venda.DataVenda
         };
-    }}
+
+        // ENVIAR E-MAIL AUTOMATICAMENTE
+        if (!string.IsNullOrWhiteSpace(cliente.Email))
+        {
+            var assunto = "Confirmação de compra";
+
+            var mensagem = $@"
+                <h2>Olá, {cliente.Nome}!</h2>
+                <p>Sua compra foi registrada com sucesso.</p>
+
+                <hr />
+
+                <p><strong>Produto:</strong> {produto.Nome}</p>
+                <p><strong>Quantidade:</strong> {venda.Quantidade}</p>
+                <p><strong>Valor total:</strong> {venda.ValorTotal:C}</p>
+                <p><strong>Data:</strong> {venda.DataVenda:dd/MM/yyyy HH:mm}</p>
+
+                <hr />
+
+                <p>Obrigado por comprar conosco!</p>
+            ";
+
+            try
+            {
+                await _emailService.EnviarEmailAsync(
+                    cliente.Email,
+                    assunto,
+                    mensagem);
+            }
+            catch (Exception ex)
+            {
+                // A venda já foi registrada.
+                // Falha no e-mail não cancela a venda.
+                Console.WriteLine(
+                    $"Erro ao enviar e-mail: {ex.Message}");
+            }
+        }
+
+        return resposta;
+    }
+}

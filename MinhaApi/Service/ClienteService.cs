@@ -25,7 +25,7 @@ public class ClienteService : IClienteService
         if (string.IsNullOrWhiteSpace(cliente.Nome))
             throw new ArgumentException("Nome do cliente inválido.");
 
-        if (string.IsNullOrWhiteSpace(cliente.email))
+        if (string.IsNullOrWhiteSpace(cliente.Email))
             throw new ArgumentException("E-mail do cliente inválido.");
 
         if (string.IsNullOrWhiteSpace(cliente.cpf))
@@ -46,7 +46,7 @@ public class ClienteService : IClienteService
         if (string.IsNullOrWhiteSpace(cliente.Nome))
             throw new ArgumentException("Nome do cliente inválido.");
 
-        if (string.IsNullOrWhiteSpace(cliente.email))
+        if (string.IsNullOrWhiteSpace(cliente.Email))
             throw new ArgumentException("E-mail do cliente inválido.");
 
         if (string.IsNullOrWhiteSpace(cliente.cpf))
