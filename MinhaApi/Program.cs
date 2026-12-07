@@ -1,6 +1,7 @@
 
 using MinhaApi.Repositories;
 using MinhaApi.Services;
+using MinhaApi.Hubs;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -9,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Gera um hash BCrypt para a senha 123456.
 // Execute apenas quando precisar gerar um novo hash.
-Console.WriteLine(BCrypt.Net.BCrypt.HashPassword("123456"));
+// Console.WriteLine(BCrypt.Net.BCrypt.HashPassword("123456"));
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -20,9 +21,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -36,7 +39,6 @@ builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 
 // Serviços
-
 builder.Services.AddScoped<IProdutoService, ProdutoService>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddScoped<IVendasService, VendasService>();
@@ -46,6 +48,9 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IFotoService, FotoService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+
+// SignalR
+builder.Services.AddSignalR();
 
 // Configuração do JWT
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -71,6 +76,24 @@ builder.Services
 
             ValidateLifetime = true
         };
+
+        // Permite receber o token JWT na conexão SignalR
+        opt.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+
+                if (!string.IsNullOrEmpty(accessToken) &&
+                    path.StartsWithSegments("/notificacao"))
+                {
+                    context.Token = accessToken;
+                }
+
+                return Task.CompletedTask;
+            }
+        };
     });
 
 // Autorização
@@ -90,12 +113,13 @@ app.UseHttpsRedirection();
 
 app.UseCors("FrontendPolicy");
 
-// Libera o acesso aos arquivos da pasta wwwroot
 app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Rotas
 app.MapControllers();
+app.MapHub<NotificacaoHub>("/notificacao");
 
 app.Run();

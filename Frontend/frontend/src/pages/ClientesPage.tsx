@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import type { Cliente } from '../types/Cliente'
-import { ClienteService } from '../services/ClienteService'
+import { ClienteService } from '../services/clienteService'
 import ClienteForm from '../components/ClienteForm'
 import ClienteList from '../components/ClienteList'
 import '../assets/css/Cliente.css'

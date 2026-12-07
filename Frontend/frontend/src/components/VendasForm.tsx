@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react'
 import type { Cliente } from '../types/Cliente'
 import type { Produto } from '../types/Produto'
 
-import { produtoService } from '../services/ProdutoService'
+import { produtoService } from '../services/produtoService'
 import { vendasService } from '../services/VendasService'
 import '../assets/css/Venda.css'
-import { ClienteService } from '../services/ClienteService'
+import { ClienteService } from '../services/clienteService'
 
 interface Props {
   onVendaCriada: () => void

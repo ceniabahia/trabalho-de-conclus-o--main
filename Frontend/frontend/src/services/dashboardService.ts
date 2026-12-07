@@ -6,23 +6,23 @@ import type {
 
 export const dashboardService = {
   resumo: async (dias: number): Promise<DashboardResumo> => {
-    const { data } = await api.get('/dashboard/resumo', { params: { dias } })
+    const { data } = await api.get('/api/dashboard/resumo', { params: { dias } })
     return data
   },
   vendasPorDia: async (dias: number): Promise<VendasPorDia[]> => {
-    const { data } = await api.get('/dashboard/vendas-por-dia', { params: { dias } })
+    const { data } = await api.get('/api/dashboard/vendas-por-dia', { params: { dias } })
     return data
   },
   topProdutos: async (dias: number, limite: number): Promise<TopProduto[]> => {
-    const { data } = await api.get('/dashboard/top-produtos', { params: { dias, limite } })
+    const { data } = await api.get('/api/dashboard/top-produtos', { params: { dias, limite } })
     return data
   },
   ultimasVendas: async (limite: number): Promise<UltimaVenda[]> => {
-    const { data } = await api.get('/dashboard/ultimas-vendas', { params: { limite } })
+    const { data } = await api.get('/api/dashboard/ultimas-vendas', { params: { limite } })
     return data
   },
   estoqueBaixo: async (minimo: number): Promise<ProdutoEstoqueBaixo[]> => {
-    const { data } = await api.get('/dashboard/estoque-baixo', { params: { minimo } })
+    const { data } = await api.get('/api/dashboard/estoque-baixo', { params: { minimo } })
     return data
   }
 }

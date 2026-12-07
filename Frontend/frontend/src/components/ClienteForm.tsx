@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Cliente, NovoCliente } from '../types/Cliente'
-import { ClienteService } from '../services/ClienteService'
+import { ClienteService } from '../services/clienteService'
 import '../assets/css/Cliente.css'
 
 interface Props {
