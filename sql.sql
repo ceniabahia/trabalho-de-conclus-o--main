@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS produtos (
     ativo TINYINT(1) NOT NULL DEFAULT 1
 );
 
+
 -- 3. Inserção de Dados Iniciais
 INSERT INTO produtos (nome, preco, estoque, ativo) 
 VALUES 
@@ -49,6 +50,8 @@ data_venda DATETIME NOT NULL DEFAULT current_timestamp,
     FOREIGN KEY (produto_id) REFERENCES produtos(id)
 ); 
 
+SELECT * FROM vendas;
+
 CREATE TABLE IF NOT EXISTS fornecedores(
 id INT auto_increment primary key,
 nome varchar (100) not null,
@@ -73,3 +76,22 @@ VALUES
 ('bahia', 'carlos' ,'bolo2424@gmail.com', '2212-3213', 1);
 
 SELECT * FROM departamento;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    ativo TINYINT(1) NOT NULL DEFAULT 1
+);
+INSERT INTO usuarios (nome, email, senha_hash)
+VALUES ('Admin SENAI', 'admin@senai.com',
+          '$2a$11$Vb8vY.kW9hnhP1G2XVnjgOdskrYvlDNI8UdwYoGt24hupx6Y4E28a');
+
+
+SELECT * FROM usuarios;
+
+ALTER TABLE produtos
+ADD COLUMN foto VARCHAR(255) NULL;
+
+
