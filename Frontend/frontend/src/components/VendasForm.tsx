@@ -4,7 +4,7 @@ import type { Cliente } from '../types/Cliente'
 import type { Produto } from '../types/Produto'
 
 import { produtoService } from '../services/produtoService'
-import { vendasService } from '../services/vendasService'
+import { vendasService } from '../services/VendasService'
 import '../assets/css/Venda.css'
 import { ClienteService } from '../services/clienteService'
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Departamento } from '../types/Departamento'
-import { departamentoService } from '../services/departamentoService'
+import { departamentoService } from '../services/DepartamentoService'
 
 interface Props {
   onSalvo: () => void

@@ -2,12 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using MinhaApi.Models;
 using MinhaApi.Services;
 using MySqlConnector;
-using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
-
 public class ClienteController : ControllerBase
 {
     private readonly IClienteService _service;

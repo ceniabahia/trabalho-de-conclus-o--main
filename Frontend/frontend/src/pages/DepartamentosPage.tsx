@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Departamento } from '../types/Departamento'
-import { departamentoService } from '../services/departamentoService'
+import { departamentoService } from '../services/DepartamentoService'
 import DepartamentoForm from '../components/DepartamentoForm'
 import DepartamentoList from '../components/DepartamentoList'
 import '../assets/css/Departamento.css'
