@@ -152,13 +152,11 @@ public class VendasService : IVendasService
                     assunto,
                     mensagem);
             }
-            catch (Exception ex)
-            {
-                // A venda já foi registrada.
-                // Falha no e-mail não cancela a venda.
-                Console.WriteLine(
-                    $"Erro ao enviar e-mail: {ex.Message}");
-            }
+           catch (Exception ex)
+{
+    Console.WriteLine("ERRO AO ENVIAR EMAIL:");
+    Console.WriteLine(ex.ToString());
+}
         }
 
         return resposta;

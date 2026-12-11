@@ -3,12 +3,12 @@ import type { Venda, VendaCriar } from '../types/Vendas'
 
 export const vendasService = {
   async listar(): Promise<Venda[]> {
-    const { data } = await api.get<Venda[]>('/api/vendas')
+    const { data } = await api.get<Venda[]>('/vendas')
     return data
   },
 
   async criar(venda: VendaCriar): Promise<Venda> {
-    const { data } = await api.post<Venda>('/api/vendas', venda)
+    const { data } = await api.post<Venda>('/vendas', venda)
     return data
   }
 }

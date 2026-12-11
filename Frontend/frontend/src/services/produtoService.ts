@@ -5,27 +5,27 @@ import type { Produto, NovoProduto } from '../types/Produto'
 export const produtoService = {
 
   listar: async (): Promise<Produto[]> => {
-    const { data } = await api.get('/api/produto')
+    const { data } = await api.get('/produto')
     return data
   },
 
   buscarPorId: async (id: number): Promise<Produto> => {
-    const { data } = await api.get(`/api/produto/${id}`)
+    const { data } = await api.get(`/produto/${id}`)
     return data
   },
 
   criar: async (p: NovoProduto): Promise<Produto> => {
-    const { data } = await api.post('/api/produto', p)
+    const { data } = await api.post('/produto', p)
     return data
   },
 
   atualizar: async (p: Produto): Promise<Produto> => {
-    const { data } = await api.put('/api/produto/' + p.id, p)
+    const { data } = await api.put('/produto/' + p.id, p)
     return data
   },
 
   excluir: async (id: number): Promise<void> => {
-    await api.delete(`/api/produto/${id}`)
+    await api.delete(`/produto/${id}`)
   },
 
   uploadFoto: async (id: number, arquivo: File): Promise<string> => {
@@ -33,7 +33,7 @@ export const produtoService = {
     formData.append('arquivo', arquivo)
 
     const { data } = await api.post(
-      `/api/produto/${id}/foto`,
+      `/produto/${id}/foto`,
       formData,
       { headers: { 'Content-Type': 'multipart/form-data' } }
     )
@@ -42,7 +42,7 @@ export const produtoService = {
   },
 
   removerFoto: async (id: number): Promise<void> => {
-    await api.delete(`/api/produto/${id}/foto`)
+    await api.delete(`/produto/${id}/foto`)
   }
 
 }

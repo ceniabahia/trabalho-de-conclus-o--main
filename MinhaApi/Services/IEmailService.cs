@@ -1,3 +1,4 @@
+
 namespace MinhaApi.Services
 {
     public interface IEmailService
@@ -6,6 +7,5 @@ namespace MinhaApi.Services
             string destinatario,
             string assunto,
             string mensagem);
-        Task EnviarEmailAsync(object email, string assunto, string mensagem);
     }
 }

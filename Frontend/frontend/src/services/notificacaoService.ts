@@ -1,7 +1,7 @@
 
 import * as signalR from "@microsoft/signalr";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
 
 const connection = new signalR.HubConnectionBuilder()
     .withUrl(`${API_URL}/notificacao`, {
