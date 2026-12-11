@@ -1,3 +1,4 @@
+
 using System.Net;
 using System.Net.Mail;
 
@@ -47,18 +48,17 @@ namespace MinhaApi.Services
 
             using var cliente = new SmtpClient(smtp, porta);
 
+            cliente.UseDefaultCredentials = false;
             cliente.EnableSsl = true;
+
             cliente.Credentials = new NetworkCredential(
                 emailRemetente,
                 senha
             );
 
-            await cliente.SendMailAsync(mail);
-        }
+            cliente.Timeout = 30000;
 
-        public Task EnviarEmailAsync(object email, string assunto, string mensagem)
-        {
-            throw new NotImplementedException();
+            await cliente.SendMailAsync(mail);
         }
     }
 }
